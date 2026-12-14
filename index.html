@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14332a">
+  <meta name="description" content="此山有村：研究定标、场景验证、品牌增长，三个系统在同一物理空间部署与运行。">
+  <title>此山有村｜三系统同院运行</title>
+  <style>
+    :root {
+      --forest: #14332a;
+      --forest-deep: #0c241d;
+      --forest-soft: #245143;
+      --gold: #c9a227;
+      --gold-light: #e5cb72;
+      --paper: #f3f5f0;
+      --paper-warm: #fafaf6;
+      --ink: #172c25;
+      --muted: #65736c;
+      --line: #d6ddd5;
+      --white: #fffef8;
+      --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
+      --sans: "MiSans", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      --shadow: 0 20px 60px rgba(20, 51, 42, .09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-width: 320px;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .3;
+      background-image: linear-gradient(rgba(20,51,42,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(20,51,42,.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    svg { display: block; }
+    .icon { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .shell { width: min(1240px, calc(100% - 80px)); margin-inline: auto; }
+    .eyebrow { display: flex; align-items: center; gap: 12px; color: var(--forest-soft); font-size: 12px; font-weight: 700; letter-spacing: .18em; }
+    .eyebrow::before { content: ""; width: 30px; height: 2px; background: var(--gold); }
+    .topbar { min-height: 96px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-mark { width: 42px; height: 42px; color: var(--forest); }
+    .brand-name { font-family: var(--serif); font-size: 21px; font-weight: 700; letter-spacing: .16em; }
+    .brand-sub { margin-top: 2px; color: var(--muted); font-size: 10px; letter-spacing: .24em; text-transform: uppercase; }
+    .top-note { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12px; letter-spacing: .12em; }
+    .top-note i { display: block; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 5px rgba(201,162,39,.12); }
+
+    .hero { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(360px, .8fr); gap: 64px; align-items: center; padding: 76px 0 88px; }
+    .hero-copy h1 { margin: 24px 0 24px; font-family: var(--serif); font-size: clamp(48px, 5.4vw, 78px); font-weight: 600; line-height: 1.18; letter-spacing: -.035em; }
+    .hero-copy h1 em { color: var(--forest-soft); font-style: normal; position: relative; white-space: nowrap; }
+    .hero-copy h1 em::after { content: ""; position: absolute; height: 8px; left: 2px; right: 2px; bottom: -5px; background: var(--gold); opacity: .8; }
+    .hero-lead { max-width: 610px; color: #52645b; font-size: 17px; line-height: 2; }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+    .hero-tags span { padding: 8px 15px; border: 1px solid #cbd4cb; border-radius: 99px; color: var(--forest); background: rgba(255,255,255,.42); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+
+    .space-map { position: relative; min-height: 390px; display: grid; place-items: center; isolation: isolate; }
+    .space-map::before, .space-map::after { content: ""; position: absolute; border: 1px solid #cdd6cd; border-radius: 50%; z-index: -1; }
+    .space-map::before { width: 330px; height: 330px; }
+    .space-map::after { width: 248px; height: 248px; border-style: dashed; }
+    .orbit-line { position: absolute; width: 330px; height: 330px; z-index: -1; color: #afbbb0; }
+    .map-core { width: 168px; height: 168px; display: grid; place-content: center; text-align: center; border-radius: 50%; color: var(--white); background: var(--forest); box-shadow: 0 20px 50px rgba(20,51,42,.22), 0 0 0 12px var(--paper), 0 0 0 13px var(--line); }
+    .map-core strong { font-family: var(--serif); font-size: 30px; letter-spacing: .08em; }
+    .map-core span { margin-top: 9px; color: #c5d3ca; font-size: 10px; letter-spacing: .2em; }
+    .map-node { position: absolute; min-width: 108px; padding: 12px 14px; text-align: center; background: var(--paper-warm); border: 1px solid var(--line); box-shadow: 0 10px 28px rgba(20,51,42,.07); }
+    .map-node b { display: block; color: var(--forest); font-family: var(--serif); font-size: 17px; }
+    .map-node small { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; letter-spacing: .08em; }
+    .node-a { top: 6px; left: 50%; transform: translateX(-50%); }
+    .node-b { left: 0; bottom: 34px; }
+    .node-c { right: 0; bottom: 34px; }
+    .map-caption { position: absolute; right: 0; top: 45px; writing-mode: vertical-rl; color: #839087; font-size: 10px; letter-spacing: .22em; }
+
+    .section-head { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; margin-bottom: 28px; }
+    .section-head h2 { margin-top: 13px; font-family: var(--serif); font-size: clamp(30px, 3.2vw, 44px); font-weight: 600; line-height: 1.3; }
+    .section-index { color: #a4afa7; font-family: Georgia, serif; font-size: 54px; font-style: italic; line-height: 1; }
+    .systems { border-top: 2px solid var(--forest); }
+    .system { display: grid; grid-template-columns: 86px minmax(270px, 1.12fr) minmax(240px, .95fr) minmax(300px, 1.25fr); gap: 30px; padding: 36px 0; border-bottom: 1px solid var(--line); position: relative; }
+    .system::before { content: ""; position: absolute; left: 0; bottom: -1px; width: 0; height: 2px; background: var(--gold); transition: width .45s ease; }
+    .system:hover::before { width: 100%; }
+    .system-no { color: var(--gold); font-family: Georgia, serif; font-size: 42px; line-height: 1; }
+    .system-no small { display: block; margin-top: 12px; color: #87948c; font-family: var(--sans); font-size: 9px; letter-spacing: .18em; }
+    .system-role { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 12px; color: var(--forest-soft); font-size: 11px; font-weight: 700; letter-spacing: .16em; }
+    .system-role .icon { width: 17px; height: 17px; color: var(--gold); }
+    .system-title h3 { max-width: 370px; font-family: var(--serif); font-size: 23px; font-weight: 700; line-height: 1.55; }
+    .system-title p { margin-top: 12px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .cell-label { display: block; margin-bottom: 13px; color: #87938b; font-size: 10px; font-weight: 700; letter-spacing: .18em; }
+    .deploy-list { list-style: none; display: grid; gap: 8px; }
+    .deploy-list li { position: relative; padding-left: 14px; color: #40544a; font-size: 13px; line-height: 1.65; }
+    .deploy-list li::before { content: ""; position: absolute; left: 0; top: .72em; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
+    .system-run { padding-left: 26px; border-left: 1px solid var(--line); }
+    .system-run p { color: #40544a; font-size: 13px; line-height: 1.9; }
+    .run-key { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 15px; }
+    .run-key span { color: var(--forest); background: #e5eae3; padding: 4px 9px; font-size: 10px; font-weight: 700; }
+
+    .hub { margin: 48px 0 92px; display: grid; grid-template-columns: .85fr 1.2fr 1.35fr; align-items: center; gap: 28px; padding: 28px 34px; color: var(--white); background: var(--forest); box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    .hub::after { content: "OPC"; position: absolute; right: -8px; bottom: -30px; color: rgba(255,255,255,.035); font-family: Georgia, serif; font-size: 130px; font-weight: 700; pointer-events: none; }
+    .hub-label { display: flex; align-items: center; gap: 12px; color: var(--gold-light); font-size: 12px; letter-spacing: .15em; }
+    .hub-label .icon { width: 30px; height: 30px; }
+    .hub h3 { font-family: var(--serif); font-size: 25px; font-weight: 600; line-height: 1.5; }
+    .hub p { color: #c3d0c7; font-size: 13px; line-height: 1.9; position: relative; z-index: 1; }
+
+    .loop-section { color: var(--white); background: var(--forest-deep); position: relative; overflow: hidden; }
+    .loop-section::before { content: ""; position: absolute; width: 520px; height: 520px; right: -230px; top: -260px; border: 1px solid rgba(229,203,114,.13); border-radius: 50%; box-shadow: 0 0 0 70px rgba(229,203,114,.025), 0 0 0 140px rgba(229,203,114,.018); }
+    .loop-inner { padding: 84px 0 78px; position: relative; }
+    .loop-section .eyebrow { color: var(--gold-light); }
+    .loop-section .section-head h2 { max-width: 760px; }
+    .loop-section .section-index { color: #496359; }
+    .relation { margin: 0 0 40px; padding: 20px 24px; border-left: 3px solid var(--gold); background: rgba(255,255,255,.045); color: #d6e0d9; font-family: var(--serif); font-size: clamp(17px, 2vw, 22px); line-height: 1.9; }
+    .relation strong { color: var(--gold-light); font-weight: 600; }
+    .flow { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); list-style: none; border-top: 1px solid #355047; border-bottom: 1px solid #355047; }
+    .flow li { min-width: 0; padding: 24px 13px 26px; position: relative; }
+    .flow li + li { border-left: 1px solid #355047; }
+    .flow-no { display: block; color: var(--gold); font-family: Georgia, serif; font-size: 13px; font-style: italic; }
+    .flow li strong { display: block; margin-top: 28px; font-family: var(--serif); font-size: 18px; font-weight: 600; letter-spacing: .04em; white-space: nowrap; }
+    .flow li small { display: block; margin-top: 6px; color: #91a49a; font-size: 10px; line-height: 1.6; }
+    .flow li::after { content: "›"; position: absolute; top: 56px; right: -6px; z-index: 2; color: var(--gold-light); background: var(--forest-deep); font-size: 19px; line-height: 1; }
+    .flow li:last-child::after { content: "↺"; right: 9px; top: 15px; background: transparent; font-size: 15px; }
+    .return-note { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 20px; color: #9eb0a6; font-size: 12px; letter-spacing: .08em; text-align: center; }
+    .return-note .icon { width: 17px; height: 17px; color: var(--gold-light); flex: 0 0 auto; }
+
+    .foundation { padding: 74px 0 82px; }
+    .foundation-grid { display: grid; grid-template-columns: 1fr 1.45fr; gap: 70px; align-items: center; }
+    .foundation h2 { margin: 15px 0 16px; font-family: var(--serif); font-size: clamp(30px, 3.4vw, 44px); font-weight: 600; line-height: 1.4; }
+    .foundation-copy > p { color: var(--muted); font-size: 14px; line-height: 1.9; }
+    .ledger { padding: 32px; background: var(--paper-warm); border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .ledger-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+    .ledger-pair div { padding: 22px; text-align: center; background: var(--paper-warm); }
+    .ledger-pair span { display: block; color: var(--muted); font-size: 10px; letter-spacing: .18em; }
+    .ledger-pair strong { display: block; margin-top: 8px; color: var(--forest); font-family: var(--serif); font-size: 23px; }
+    .five-flows { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 20px; }
+    .five-flows span { padding: 12px 4px; text-align: center; color: var(--forest-soft); border-right: 1px solid var(--line); font-size: 12px; font-weight: 700; }
+    .five-flows span:last-child { border-right: 0; }
+    .ledger-note { margin-top: 16px; color: var(--muted); font-size: 11px; line-height: 1.8; text-align: center; }
+
+    footer { color: #c5d1c9; background: var(--forest); }
+    .footer-inner { min-height: 126px; display: flex; justify-content: space-between; align-items: center; gap: 30px; }
+    .footer-slogan { font-family: var(--serif); font-size: 20px; letter-spacing: .08em; }
+    .footer-slogan b { color: var(--gold-light); font-weight: 500; }
+    .footer-meta { text-align: right; color: #94aa9c; font-size: 10px; line-height: 1.9; letter-spacing: .14em; }
+
+    @media (max-width: 1100px) {
+      .shell { width: min(100% - 48px, 960px); }
+      .hero { grid-template-columns: minmax(0, 1.15fr) 350px; gap: 24px; }
+      .system { grid-template-columns: 64px 1fr 1fr; gap: 24px; }
+      .system-run { grid-column: 2 / -1; padding: 20px 0 0; border-left: 0; border-top: 1px dashed var(--line); }
+      .flow { grid-template-columns: repeat(4, 1fr); }
+      .flow li:nth-child(5) { border-left: 0; }
+      .flow li:nth-child(-n+4) { border-bottom: 1px solid #355047; }
+      .flow li:nth-child(4)::after { display: none; }
+      .hub { grid-template-columns: 1fr 1.2fr; }
+      .hub p { grid-column: 1 / -1; }
+    }
+    @media (max-width: 760px) {
+      .shell { width: calc(100% - 36px); }
+      .topbar { min-height: 78px; }
+      .brand-mark { width: 35px; height: 35px; }
+      .brand-name { font-size: 18px; }
+      .brand-sub { font-size: 8px; }
+      .top-note { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 34px; padding: 52px 0 64px; }
+      .hero-copy h1 { font-size: clamp(43px, 12vw, 62px); }
+      .hero-lead { font-size: 15px; }
+      .space-map { min-height: 340px; transform: scale(.92); margin: -10px 0; }
+      .space-map::before, .orbit-line { width: 300px; height: 300px; }
+      .map-caption { display: none; }
+      .section-head { gap: 14px; }
+      .section-index { font-size: 42px; }
+      .system { grid-template-columns: 48px minmax(0, 1fr); gap: 18px; padding: 30px 0; }
+      .system-no { font-size: 34px; }
+      .system-title h3 { font-size: 21px; }
+      .system-deploy { grid-column: 2; }
+      .system-run { grid-column: 2; }
+      .hub { grid-template-columns: 1fr; gap: 15px; margin: 36px 0 64px; padding: 26px; }
+      .hub p { grid-column: auto; }
+      .loop-inner { padding: 62px 0 56px; }
+      .relation { padding: 16px 18px; }
+      .flow { grid-template-columns: repeat(2, 1fr); }
+      .flow li { padding: 20px 16px 22px; }
+      .flow li:nth-child(odd) { border-left: 0; }
+      .flow li:nth-child(-n+6) { border-bottom: 1px solid #355047; }
+      .flow li:nth-child(2n)::after { display: none; }
+      .flow li strong { margin-top: 18px; }
+      .return-note { align-items: flex-start; text-align: left; line-height: 1.8; }
+      .foundation { padding: 58px 0 62px; }
+      .foundation-grid { grid-template-columns: 1fr; gap: 32px; }
+      .ledger { padding: 18px; }
+      .ledger-pair div { padding: 18px 8px; }
+      .ledger-pair strong { font-size: 20px; }
+      .five-flows span { font-size: 11px; }
+      .footer-inner { padding: 28px 0; flex-direction: column; align-items: flex-start; gap: 15px; }
+      .footer-meta { text-align: left; }
+    }
+    @media (max-width: 390px) {
+      .space-map { transform: scale(.84); margin: -26px -18px; }
+      .hero-tags span { padding: 7px 12px; }
+      .system { grid-template-columns: 40px minmax(0, 1fr); gap: 12px; }
+      .system-no { font-size: 30px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+    @media print {
+      body { background: white; }
+      body::before { display: none; }
+      .shell { width: 100%; }
+      .hero { padding-block: 32px; }
+      .system, .hub, .loop-section, .foundation { break-inside: avoid; }
+      .loop-section { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="i-research" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M7.5 10.5h6M10.5 7.5v6"/></symbol>
+    <symbol id="i-house" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 9.5V21h14V9.5M9 21v-7h6v7"/></symbol>
+    <symbol id="i-growth" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2M16 5h5v5"/></symbol>
+    <symbol id="i-hub" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></symbol>
+    <symbol id="i-loop" viewBox="0 0 24 24"><path d="M20 7h-9a5 5 0 0 0-5 5M20 7l-3-3M20 7l-3 3M4 17h9a5 5 0 0 0 5-5M4 17l3-3M4 17l3 3"/></symbol>
+  </svg>
+
+  <header class="shell topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M3 36 16 17l8 11 7-9 14 17H3Z" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M15 36V25l9-7 9 7v11M21 36V27h6v9" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M7 41h34" stroke="#c9a227" stroke-width="2"/>
+        <circle cx="36" cy="9" r="3" fill="#c9a227"/>
+      </svg>
+      <div><div class="brand-name">此山有村</div><div class="brand-sub">CISHAN YOUCUN</div></div>
+    </div>
+    <div class="top-note"><i></i>一院 · 三系统 · 一闭环</div>
+  </header>
+
+  <main>
+    <section class="shell hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <div class="eyebrow">同一物理空间的系统部署</div>
+        <h1 id="page-title">一院生三系，<br><em>三系成闭环</em></h1>
+        <p class="hero-lead">让研究不止于研究，让场景成为市场，让项目持续生长。三个系统各有分工、彼此供能，共同构成乡村新经济从成果到消费的完整通路。</p>
+        <div class="hero-tags" aria-label="三项核心要素"><span>新技术 · 成果入库</span><span>新业态 · 场景生成</span><span>新消费 · 市场放大</span></div>
+      </div>
+      <div class="space-map" aria-label="此山有村同一物理空间：研究定标、场景验证、品牌增长">
+        <svg class="orbit-line" viewBox="0 0 330 330" fill="none" aria-hidden="true"><path d="M165 18a147 147 0 1 1-104 42" stroke="currentColor" stroke-width="1" stroke-dasharray="3 6"/><path d="m59 52 2 12 11-6" stroke="#c9a227" stroke-width="1.5"/></svg>
+        <div class="map-core"><strong>此山有村</strong><span>同一物理空间</span></div>
+        <div class="map-node node-a"><b>研究定标</b><small>技术 · 标准</small></div>
+        <div class="map-node node-b"><b>场景验证</b><small>培训 · 体验</small></div>
+        <div class="map-node node-c"><b>品牌增长</b><small>销售 · 复制</small></div>
+        <span class="map-caption">空间共用 / 项目共管 / 数据共通</span>
+      </div>
+    </section>
+
+    <section class="shell" aria-labelledby="systems-title">
+      <div class="section-head">
+        <div><div class="eyebrow">THREE SYSTEMS</div><h2 id="systems-title">同院部署，协同运行</h2></div>
+        <span class="section-index">01</span>
+      </div>
+
+      <div class="systems">
+        <article class="system">
+          <div class="system-no">01<small>RESEARCH</small></div>
+          <div class="system-title">
+            <div class="system-role"><svg class="icon"><use href="#i-research"/></svg>选项目 · 定标准</div>
+            <h3>西交四川数字经济研究院乡村新经济研究所运行系统</h3>
+            <p>平台的“技术源”和“标准源”，为项目准入与成果评价建立依据。</p>
+          </div>
+          <div class="system-deploy">
+            <span class="cell-label">空间部署</span>
+            <ul class="deploy-list"><li>院墙及门口挂牌</li><li>前厅研究展示墙</li><li>“三新”研究长廊</li><li>项目库与选品标准展示区</li></ul>
+          </div>
+          <div class="system-run">
+            <span class="cell-label">运行机制</span>
+            <p>围绕新技术、新业态、新消费，建立技术清单、项目库和选品标准，组织成果评价、项目准入、路演评估及研究输出。</p>
+            <div class="run-key"><span>技术清单</span><span>成果评价</span><span>项目准入</span><span>研究输出</span></div>
+          </div>
+        </article>
+
+        <article class="system">
+          <div class="system-no">02<small>SCENE</small></div>
+          <div class="system-title">
+            <div class="system-role"><svg class="icon"><use href="#i-house"/></svg>做培训 · 做体验 · 做样板</div>
+            <h3>此山有村院子商业运营系统</h3>
+            <p>平台的“现金流”和“试验场”，让产品在真实消费中被验证。</p>
+          </div>
+          <div class="system-deploy">
+            <span class="cell-label">空间部署</span>
+            <ul class="deploy-list"><li>餐饮、住宿与会议空间</li><li>农村 OPC 主理人培训中心</li><li>研学接待空间</li><li>直播及零售空间</li></ul>
+          </div>
+          <div class="system-run">
+            <span class="cell-label">运行机制</span>
+            <p>由唯此一村负责空间经营，形成经营收入；同时承担新产品测试、新客户接待和新场景验证，把每一次到访转化为市场反馈。</p>
+            <div class="run-key"><span>空间经营</span><span>主理人培训</span><span>产品测试</span><span>场景验证</span></div>
+          </div>
+        </article>
+
+        <article class="system">
+          <div class="system-no">03<small>BRAND</small></div>
+          <div class="system-title">
+            <div class="system-role"><svg class="icon"><use href="#i-growth"/></svg>做产品 · 做销售 · 做复制</div>
+            <h3>唯此一村项目与品牌孵化运营系统</h3>
+            <p>平台的“增长极”和“复制器”，将验证成果转为持续订单。</p>
+          </div>
+          <div class="system-deploy">
+            <span class="cell-label">空间部署</span>
+            <ul class="deploy-list"><li>产品展示区与项目路演区</li><li>直播实操区</li><li>品牌孵化工作区</li><li>线上店铺</li></ul>
+          </div>
+          <div class="system-run">
+            <span class="cell-label">运行机制</span>
+            <p>以云朗德、熊猫姑姑、百草膳房等项目为对象，完成产品定义、品牌孵化、内容传播、产品上架、渠道销售、订单交付、资金结算和复盘复制。</p>
+            <div class="run-key"><span>产品定义</span><span>品牌孵化</span><span>渠道销售</span><span>复盘复制</span></div>
+          </div>
+        </article>
+      </div>
+
+      <aside class="hub" aria-label="共同转化枢纽">
+        <div class="hub-label"><svg class="icon"><use href="#i-hub"/></svg>共同转化枢纽</div>
+        <h3>农村 OPC 主理人培训中心</h3>
+        <p>一头承接研究成果，一头连接市场项目；把“懂技术的人”培养成“懂产品、懂内容、懂经营的人”，让三个系统在人的能力上真正接合。</p>
+      </aside>
+    </section>
+
+    <section class="loop-section" aria-labelledby="loop-title">
+      <div class="shell loop-inner">
+        <div class="section-head">
+          <div><div class="eyebrow">ONE CLOSED LOOP</div><h2 id="loop-title">不是三个机构的拼合，<br>而是一套增长系统的分工。</h2></div>
+          <span class="section-index">02</span>
+        </div>
+        <p class="relation"><strong>研究系统</strong>选项目、定标准 → <strong>院子商业运营系统</strong>做培训、做体验、做样板 → <strong>项目与品牌系统</strong>做产品、做销售、做复制。</p>
+        <ol class="flow" aria-label="八步共同运行链路">
+          <li><span class="flow-no">01</span><strong>技术入库</strong><small>成果进入项目库</small></li>
+          <li><span class="flow-no">02</span><strong>项目路演</strong><small>评价与准入</small></li>
+          <li><span class="flow-no">03</span><strong>主理人培训</strong><small>形成经营能力</small></li>
+          <li><span class="flow-no">04</span><strong>场景测试</strong><small>获取真实反馈</small></li>
+          <li><span class="flow-no">05</span><strong>产品上架</strong><small>完成商业定义</small></li>
+          <li><span class="flow-no">06</span><strong>订单交付</strong><small>打通渠道履约</small></li>
+          <li><span class="flow-no">07</span><strong>回款复盘</strong><small>数据沉淀优化</small></li>
+          <li><span class="flow-no">08</span><strong>对外复制</strong><small>输出项目样板</small></li>
+        </ol>
+        <div class="return-note"><svg class="icon"><use href="#i-loop"/></svg>数据与收益回流研究端，推动下一轮选品、验证与复制</div>
+      </div>
+    </section>
+
+    <section class="shell foundation" aria-labelledby="foundation-title">
+      <div class="foundation-grid">
+        <div class="foundation-copy">
+          <div class="eyebrow">SHARED FOUNDATION</div>
+          <h2 id="foundation-title">一套底座，<br>让五流真正贯通。</h2>
+          <p>同一项目，从入库到回款使用同一身份；同一空间，从接待到结算进入同一账本。避免信息断点，让协同可追踪、经营可核算、模式可复制。</p>
+        </div>
+        <div class="ledger">
+          <div class="ledger-pair"><div><span>统一身份</span><strong>一个项目编码</strong></div><div><span>统一核算</span><strong>一套经营台账</strong></div></div>
+          <div class="five-flows" aria-label="五流合一"><span>技术流</span><span>订单流</span><span>货物流</span><span>资金流</span><span>数据流</span></div>
+          <p class="ledger-note">空间共用 · 项目共管 · 数据共通 · 收益共享</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <div class="footer-slogan">研究有深度 <b>·</b> 场景有温度 <b>·</b> 商业有速度</div>
+      <div class="footer-meta">此山有村｜乡村新经济系统实践<br>让乡村新技术，成为新消费</div>
+    </div>
+  </footer>
+</body>
+</html>
